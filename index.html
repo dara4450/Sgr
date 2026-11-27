@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03040b">
+<title>For Setayesh ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap');
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#03040b;color:white;font-family:'DM Sans',sans-serif}
+#world{
+position:fixed;inset:0;overflow:hidden;
+background:radial-gradient(ellipse at 50% 100%,#10102d,#03040b 65%);
+transition:background 6s ease;
+}
+#world.awake{
+background:radial-gradient(ellipse at 50% 70%,#171044,#09234b 45%,#03040b 100%);
+}
+#world:before{
+content:"";position:absolute;inset:-30%;
+background:radial-gradient(ellipse at 30% 55%,#174caa55,transparent 35%),radial-gradient(ellipse at 75% 60%,#7138bb55,transparent 35%);
+filter:blur(55px);opacity:0;transition:opacity 6s;
+animation:nebula 20s ease-in-out infinite alternate;
+}
+#world.awake:before{opacity:1}
+@keyframes nebula{to{transform:translate(3%,-3%) scale(1.12)}}
+
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:1}
+#dust{z-index:2}
+
+.intro{
+position:absolute;inset:0;display:grid;place-items:center;
+z-index:5;transition:opacity 1.2s,transform 1.5s;
+}
+.intro.hide{opacity:0;transform:scale(1.7);pointer-events:none}
+.ball{
+width:125px;height:125px;border-radius:50%;
+position:relative;cursor:pointer;
+background:
+radial-gradient(circle at 35% 27%,#fff 0%,#d9f5ff 5%,transparent 15%),
+radial-gradient(circle at 35% 30%,#b9eaff,#398ecb 38%,#123b77 72%,#06152c);
+box-shadow:0 0 22px #39aaff99,0 0 65px #286dff55,inset -12px -15px 24px #020a24;
+animation:float 3.5s ease-in-out infinite;
+}
+.ball:before,.ball:after{
+content:"";position:absolute;inset:0;border-radius:50%;
+border:2px solid #e4f7ff99;
+}
+.ball:before{clip-path:polygon(0 0,100% 0,100% 30%,0 30%)}
+.ball:after{border-left:2px solid #eafaffbb;border-right:2px solid transparent;transform:rotate(35deg) scale(.82)}
+.ball .seam{
+position:absolute;inset:12px;border:2px solid #d8f4ff99;
+border-radius:43% 57% 48% 52%;transform:rotate(-35deg)
+}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.hint{
+position:absolute;top:calc(50% + 100px);font-size:11px;
+letter-spacing:4px;color:#a8dfff99;text-transform:uppercase;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{opacity:.3}}
+
+.star{
+position:absolute;width:9px;height:9px;
+background:#b9eaff;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
+filter:drop-shadow(0 0 8px #40baff) drop-shadow(0 0 20px #248dff);
+opacity:0;transform:scale(0);
+transition:opacity 2s,transform 2s;
+}
+.star.show{opacity:1;transform:scale(1)}
+.star:nth-child(odd){animation:twinkle 3s ease-in-out infinite alternate}
+.star:nth-child(even){animation:twinkle 4s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{to{filter:drop-shadow(0 0 13px #7bd5ff) drop-shadow(0 0 30px #358dff);transform:scale(1.5)}}
+
+.centerpiece{
+position:absolute;left:50%;top:45%;
+width:min(86vw,420px);aspect-ratio:1;
+transform:translate(-50%,-50%) scale(.3);
+opacity:0;z-index:4;
+transition:opacity 3s,transform 3s cubic-bezier(.2,.8,.2,1);
+}
+.centerpiece.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.bigstar{
+position:absolute;inset:0;
+background:linear-gradient(145deg,#e4f8ff,#56baff 35%,#2469ed 70%,#9b78ff);
+clip-path:polygon(50% 0%,61% 35%,98% 36%,69% 58%,80% 94%,50% 72%,20% 94%,31% 58%,2% 36%,39% 35%);
+filter:drop-shadow(0 0 15px #49baff) drop-shadow(0 0 40px #316dff) drop-shadow(0 0 80px #7a43ff);
+opacity:.19;
+animation:shine 3s ease-in-out infinite alternate;
+}
+@keyframes shine{to{opacity:.38;filter:drop-shadow(0 0 24px #a5e7ff) drop-shadow(0 0 65px #397cff) drop-shadow(0 0 110px #884bff)}}
+.starwords{
+position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+flex-direction:column;text-align:center;
+font-family:'Playfair Display',serif;font-style:italic;
+color:#e1f7ff;text-shadow:0 0 10px #39baff,0 0 28px #238bff,0 0 55px #6d52ff;
+}
+.starwords span:first-child{font-size:clamp(24px,7vw,43px)}
+.starwords span:last-child{font-size:clamp(15px,4.5vw,24px);margin-top:9px}
+.footer{
+position:absolute;z-index:5;bottom:9%;left:50%;width:90%;
+transform:translate(-50%,25px);opacity:0;
+text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+font-size:clamp(15px,4vw,21px);letter-spacing:.5px;
+color:#bceaff;text-shadow:0 0 12px #38aaff,0 0 28px #397dff,0 0 50px #7952ff;
+transition:opacity 3s,transform 3s;
+}
+.footer.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="world">
+<canvas id="stars"></canvas>
+<canvas id="dust"></canvas>
+
+<div class="intro" id="intro">
+<div class="ball" id="ball"><div class="seam"></div></div>
+<div class="hint">Touch the volleyball</div>
+</div>
+
+<div id="littleStars"></div>
+
+<div class="centerpiece" id="centerpiece">
+<div class="bigstar"></div>
+<div class="starwords">
+<span>I love you</span>
+<span>You're so beautiful</span>
+</div>
+</div>
+
+<div class="footer" id="footer">
+Somewhere in this universe,<br>you're my favorite star
+</div>
+</div>
+
+<script>
+const world=document.getElementById('world');
+const intro=document.getElementById('intro');
+const ball=document.getElementById('ball');
+const littleStars=document.getElementById('littleStars');
+const centerpiece=document.getElementById('centerpiece');
+const footer=document.getElementById('footer');
+
+const positions=[
+[17,22],[78,18],[84,48],[13,59],
+[30,79],[70,78],[51,13]
+];
+
+positions.forEach((p,i)=>{
+const s=document.createElement('div');
+s.className='star';
+s.style.left=p[0]+'%';
+s.style.top=p[1]+'%';
+s.style.width=(i%3===0?13:9)+'px';
+s.style.height=(i%3===0?13:9)+'px';
+s.style.animationDelay=(i*.4)+'s';
+littleStars.appendChild(s);
+});
+
+let started=false;
+ball.addEventListener('click',()=>{
+if(started)return;
+started=true;
+
+ball.style.transition='transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.2s';
+ball.style.transform='translate(0,-100vh) scale(.1) rotate(500deg)';
+ball.style.opacity='0';
+
+setTimeout(()=>intro.classList.add('hide'),700);
+
+setTimeout(()=>{
+world.classList.add('awake');
+document.querySelectorAll('.star').forEach((s,i)=>{
+setTimeout(()=>s.classList.add('show'),i*550);
+});
+},1100);
+
+setTimeout(()=>{
+centerpiece.classList.add('show');
+},5700);
+
+setTimeout(()=>{
+footer.classList.add('show');
+},8500);
+});
+
+/* Star field */
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+const dust=document.getElementById('dust');
+const dctx=dust.getContext('2d');
+let particles=[],width,height,ratio;
+
+function resize(){
+ratio=Math.min(devicePixelRatio||1,2);
+width=innerWidth;height=innerHeight;
+[canvas,dust].forEach(c=>{
+c.width=width*ratio;c.height=height*ratio;
+c.style.width=width+'px';c.style.height=height+'px';
+});
+ctx.setTransform(ratio,0,0,ratio,0,0);
+dctx.setTransform(ratio,0,0,ratio,0,0);
+particles=Array.from({length:Math.min(100,Math.floor(width*height/8500))},()=>({
+x:Math.random()*width,y:Math.random()*height,
+r:Math.random()*1.2+.25,
+a:Math.random()*.7+.15,
+speed:Math.random()*.35+.08,
+phase:Math.random()*6
+}));
+}
+addEventListener('resize',resize);
+resize();
+
+let time=0;
+function draw(){
+time+=.01;
+ctx.clearRect(0,0,width,height);
+particles.forEach(p=>{
+const alpha=p.a*(.6+.4*Math.sin(time*2+p.phase));
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(164,215,255,${alpha})`;
+ctx.shadowBlur=5;
+ctx.shadowColor='#52aaff';
+ctx.fill();
+p.y-=p.speed*.12;
+if(p.y<0)p.y=height;
+});
+dctx.clearRect(0,0,width,height);
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
